@@ -235,12 +235,18 @@
     var body = modal.querySelector(".sm-body"), opener = null;
     function open(slug, btn) {
       var info = infos.filter(function (o) { return o.getAttribute("data-seg") === slug; })[0]; if (!info) return;
-      var img = btn.querySelector("img");
-      body.innerHTML = '<div class="sm-logo"><img src="' + img.getAttribute("src") + '" alt=""></div>' +
-        '<h3 id="sm-t">' + info.querySelector("b").textContent + "</h3>" + info.querySelector(".oi-tag").outerHTML +
-        '<p class="sm-l">O que dá para vender</p>' + info.querySelector(".oi-chips").outerHTML +
-        '<div class="sm-links">' + info.querySelector(".oi-links").innerHTML.replace("Ver página →", "Ver página da seguradora") +
-        '<a class="sm-doc" href="documentos/index.html#' + slug + '">Documentos</a></div>';
+      var img = btn.querySelector("img"), d = (W.SEGURADORAS || []).filter(function (x) { return x.slug === slug; })[0] || {};
+      var ramos = $$(".oi-chips span", info).map(function (x) { return x.textContent; }).filter(function (x) { return x !== "Ramos a confirmar"; });
+      var atende = d.pf === true ? "PF e PJ" : d.pf === false ? "Só PJ" : "A confirmar";
+      var docs = d.docsOk ? (d.pjDocs || []).length : "—";
+      var nome = info.querySelector("b").textContent;
+      var INF = "M300 130C370 26 562 18 562 130S370 234 300 130 38 18 38 130s192 104 262 0z";
+      body.innerHTML = '<div class="sm-side"><svg viewBox="0 0 600 260" aria-hidden="true"><path d="' + INF + '"/></svg><div class="sm-lg"><img src="' + img.getAttribute("src") + '" alt=""></div></div>' +
+        '<div class="sm-main"><h3 id="sm-t">' + nome + '</h3>' +
+        '<div class="sm-facts"><div><b>' + (ramos.length || "—") + '</b><small>ramos</small></div><div><b>' + atende + '</b><small>quem pode ter código</small></div><div><b>' + docs + '</b><small>documentos (PJ)</small></div></div>' +
+        (ramos.length ? '<ul class="sm-ramos">' + ramos.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>" : '<p class="muted">Ramos em confirmação com a seguradora.</p>') +
+        '<a class="sm-cta" href="cadastro/index.html#' + slug + '">Cadastrar na ' + nome + '</a>' +
+        '<div class="sm-sub"><a href="seguradoras/' + slug + '/index.html">Ver página</a><a href="documentos/index.html#' + slug + '">Documentos</a></div></div>';
       opener = btn; modal.hidden = false; requestAnimationFrame(function () { modal.classList.add("on"); });
       modal.querySelector(".sm-x").focus(); D.documentElement.style.overflow = "hidden";
     }
@@ -254,6 +260,24 @@
     modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest(".sm-x")) close(); });
     D.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) close(); });
   })();
+
+
+  /* ---------- abas que passam sozinhas ---------- */
+  $$("[data-tabsx]").forEach(function (box) {
+    var bs = $$(".tx-nav button", box), ps = $$(".tx-p", box), i = 0, timer, dur = 9000;
+    box.style.setProperty("--txd", dur + "ms");
+    function show(k) {
+      i = k;
+      bs.forEach(function (b, j) { b.classList.remove("on"); b.setAttribute("aria-selected", j === k); if (j === k) { void b.offsetWidth; b.classList.add("on"); } });
+      ps.forEach(function (p, j) { p.classList.toggle("on", j === k); });
+      clearTimeout(timer); if (!reduce) timer = setTimeout(next, dur);
+    }
+    function next() { if (box.classList.contains("hold")) { timer = setTimeout(next, 400); return; } show((i + 1) % bs.length); }
+    bs.forEach(function (b, k) { b.addEventListener("click", function () { show(k); }); });
+    box.addEventListener("mouseenter", function () { box.classList.add("hold"); });
+    box.addEventListener("mouseleave", function () { box.classList.remove("hold"); });
+    show(0);
+  });
 
   /* ---------- depoimentos em cena ---------- */
   $$("[data-scene]").forEach(function (box) {
