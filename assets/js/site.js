@@ -23,6 +23,11 @@ window.BR = {
   document.querySelectorAll("[data-broker]").forEach(function (a) { a.href = BR.areaDoCorretor; a.rel = "noopener"; });
   document.querySelectorAll("[data-email]").forEach(function (a) { a.href = "mailto:" + BR.email; a.textContent = BR.email; });
 
+  // link de documentos dentro do card do menu de seguradoras
+  document.querySelectorAll(".m2doc").forEach(function (x) {
+    x.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); location.href = x.getAttribute("data-href"); });
+  });
+
   // fecha menus ao clicar fora ou num link
   document.addEventListener("click", function (e) {
     document.querySelectorAll("details.drop[open], details.burger[open]").forEach(function (d) {
