@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro de corretor · BR Infinite</title>
+<meta name="description" content="Cadastro de corretor de seguros na BR Infinite: escolha as seguradoras, preencha seus dados e envie os documentos.">
+<meta name="theme-color" content="#141213">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/motion.css">
+<link rel="stylesheet" href="../assets/css/cadastro.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="../index.html" aria-label="BR Infinite, página inicial"><img class="k" src="../assets/img/logo-br-infinite.png" alt="BR Infinite Assessoria de Seguros" width="640" height="205"><img class="w" src="../assets/img/logo-br-infinite-branco.png" alt="" width="640" height="205"></a>
+  <nav class="nav" aria-label="Principal">
+   <details class="drop"><summary>Sobre</summary><div class="menu wide"><a class="txt" href="../quem-somos/index.html"><b>Quem somos</b><small>30 anos ao lado do corretor</small></a><a class="txt" href="../index.html#como-funciona"><b>Como funciona</b><small>Do cadastro ao primeiro negócio</small></a><a class="txt" href="../quem-somos/index.html#time"><b>Nosso time</b><small>Fale direto com o seu consultor</small></a><a class="txt" href="../index.html#filiais"><b>Onde estamos</b><small>Filiais no DF, MS e SP</small></a></div></details>
+   <details class="drop"><summary>Seguradoras</summary><div class="menu"><a href="../seguradoras/tokio-marine/index.html"><img src="../assets/img/seguradoras/tokio-marine.png" alt="">Tokio Marine</a><a href="../seguradoras/suhai/index.html"><img src="../assets/img/seguradoras/suhai.png" alt="">Suhai</a><a href="../seguradoras/mapfre/index.html"><img src="../assets/img/seguradoras/mapfre.png" alt="">Mapfre</a><a href="../seguradoras/sompo/index.html"><img src="../assets/img/seguradoras/sompo.png" alt="">Sompo</a><a href="../seguradoras/novo/index.html"><img src="../assets/img/seguradoras/novo.png" alt="">Novo Seguros</a><a href="../seguradoras/allianz/index.html"><img src="../assets/img/seguradoras/allianz.png" alt="">Allianz</a><a href="../seguradoras/youse/index.html"><img src="../assets/img/seguradoras/youse.png" alt="">Youse</a><a href="../seguradoras/pier/index.html"><img src="../assets/img/seguradoras/pier.png" alt="">Pier</a></div></details>
+   <a href="../index.html#infinite-broker">Infinite Broker</a>
+   <a href="../cadastro/index.html">Cadastro</a>
+   <a href="#contato">Contato</a>
+  </nav>
+  <div class="acts"><a class="link" data-broker href="#">Área do Corretor</a><a class="btn sm" href="../cadastro/index.html">Quero ser parceiro</a></div>
+  <details class="burger"><summary aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141213" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+   <div class="panel"><a href="../index.html">Home</a><span class="grp">Sobre</span><a href="../quem-somos/index.html">Quem somos</a><a href="../index.html#como-funciona">Como funciona</a><a href="../quem-somos/index.html#time">Nosso time</a><a href="../index.html#filiais">Onde estamos</a><span class="grp">Seguradoras</span><a href="../seguradoras/tokio-marine/index.html">Tokio Marine</a><a href="../seguradoras/suhai/index.html">Suhai</a><a href="../seguradoras/mapfre/index.html">Mapfre</a><a href="../seguradoras/sompo/index.html">Sompo</a><a href="../seguradoras/novo/index.html">Novo Seguros</a><a href="../seguradoras/allianz/index.html">Allianz</a><a href="../seguradoras/youse/index.html">Youse</a><a href="../seguradoras/pier/index.html">Pier</a><span class="grp">Corretor</span><a href="../index.html#infinite-broker">Infinite Broker</a><a href="../cadastro/index.html">Cadastro</a><a href="#contato">Contato</a><a data-broker href="#">Área do Corretor</a><a class="btn" href="../cadastro/index.html">Quero ser parceiro</a></div>
+  </details>
+ </div>
+</header>
+<main class="cad"><div class="wrap">
+ <div class="cad-top"><div><span class="kicker">Cadastro de corretor de seguros</span><h1>Seu código nas seguradoras parceiras</h1></div><button class="btn out sm" type="button" id="ver-docs">Ver documentos exigidos</button></div>
+ <form class="box" id="form" novalidate>
+  <div class="stepper" aria-label="Etapas">
+   <div data-s="1" class="on"><i>1</i><span><b>Seguradoras</b><small>Escolha as seguradoras</small></span></div>
+   <div data-s="2"><i>2</i><span><b>Dados cadastrais</b><small>Informações necessárias</small></span></div>
+   <div data-s="3"><i>3</i><span><b>Documentos</b><small>Anexe a documentação</small></span></div>
+   <div data-s="4"><i>4</i><span><b>Finalizar</b><small>Cadastro enviado</small></span></div>
+  </div>
+
+  <section class="pane" data-p="1">
+   <h2>Em quais seguradoras você quer ter código?</h2><p class="muted">Marque uma ou várias. O cadastro é um só para todas.</p>
+   <div class="pick" id="pick"></div>
+   <div class="alert red" id="e1" hidden>Escolha ao menos uma seguradora para continuar.</div>
+   <div class="nav-btns"><button class="btn" type="button" data-go="2">Continuar</button></div>
+  </section>
+
+  <section class="pane" data-p="2" hidden>
+   <h2>Sua classificação</h2>
+   <div class="radios"><label><input type="radio" name="tipo" value="pf"> Pessoa física</label><label><input type="radio" name="tipo" value="pj" checked> Pessoa jurídica (corretora)</label></div>
+   <div class="alert" id="pf-aviso" hidden></div>
+   <details class="acc" open><summary>Dados principais</summary><div class="in">
+    <div class="fields" data-show="pf"><div class="f full"><label for="f-nome">Nome completo <em>*</em></label><input id="f-nome" name="nome" type="text" data-req ></div><div class="f"><label for="f-cpf">CPF <em>*</em></label><input id="f-cpf" name="cpf" type="text" data-req data-mask="cpf" inputmode="numeric"></div><div class="f"><label for="f-rg">RG <em>*</em></label><input id="f-rg" name="rg" type="text" data-req ></div><div class="f"><label for="f-orgao_rg">Órgão emissor do RG <em>*</em></label><input id="f-orgao_rg" name="orgao_rg" type="text" data-req ></div><div class="f"><label for="f-nascimento">Data de nascimento <em>*</em></label><input id="f-nascimento" name="nascimento" type="date" data-req ></div><div class="f"><label for="f-sexo">Sexo <em>*</em></label><select id="f-sexo" name="sexo" data-req><option value="">Selecione...</option><option>Feminino</option><option>Masculino</option></select></div><div class="f"><label for="f-estado_civil">Estado civil <em>*</em></label><select id="f-estado_civil" name="estado_civil" data-req><option value="">Selecione...</option><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select></div><div class="f"><label for="f-renda">Renda mensal <em>*</em></label><input id="f-renda" name="renda" type="text" data-req inputmode="decimal"></div><div class="f"><label for="f-pis">PIS / INSS <em>*</em></label><input id="f-pis" name="pis" type="text" data-req ></div></div>
+    <div class="fields" data-show="pj"><div class="f"><label for="f-cnpj">CNPJ <em>*</em></label><input id="f-cnpj" name="cnpj" type="text" data-req data-mask="cnpj" inputmode="numeric"><small>Ao digitar, buscamos a razão social e o endereço.</small></div><div class="f"><label for="f-razao">Razão social <em>*</em></label><input id="f-razao" name="razao" type="text" data-req ></div><div class="f"><label for="f-fantasia">Nome fantasia <em>*</em></label><input id="f-fantasia" name="fantasia" type="text" data-req ></div><div class="f"><label for="f-im">Inscrição municipal</label><input id="f-im" name="im" type="text" ></div><div class="f"><label for="f-ie">Inscrição estadual</label><input id="f-ie" name="ie" type="text" ></div><div class="f"><label for="f-faturamento">Faturamento médio mensal <em>*</em></label><select id="f-faturamento" name="faturamento" data-req><option value="">Selecione...</option><option>Sem produção</option><option>Até R$ 20 mil</option><option>De R$ 21 mil a R$ 50 mil</option><option>De R$ 51 mil a R$ 100 mil</option><option>De R$ 101 mil a R$ 200 mil</option><option>Acima de R$ 200 mil</option></select></div><div class="f full"><label for="f-companhias">Principais companhias com que trabalha <em>*</em></label><input id="f-companhias" name="companhias" type="text" data-req ></div><div class="f full"><label for="f-ramos">Principais ramos com que trabalha <em>*</em></label><input id="f-ramos" name="ramos" type="text" data-req ><small>Ex.: auto, residencial, vida, empresarial.</small></div><div class="f"><label for="f-aliquota_iss">Alíquota de ISS (%)</label><input id="f-aliquota_iss" name="aliquota_iss" type="text" inputmode="decimal"></div><div class="f"><label>Desconto de ISS? <em>*</em></label><div class="yn" data-yn="desconto_iss"><label><input type="radio" name="desconto_iss" value="Não" data-req> Não</label><label><input type="radio" name="desconto_iss" value="Sim"> Sim</label></div></div><div class="f"><label>Possui filial? <em>*</em></label><div class="yn" data-yn="filial"><label><input type="radio" name="filial" value="Não" data-req> Não</label><label><input type="radio" name="filial" value="Sim"> Sim</label></div></div><div class="f"><label>Optante do Simples Nacional? <em>*</em></label><div class="yn" data-yn="simples"><label><input type="radio" name="simples" value="Não" data-req> Não</label><label><input type="radio" name="simples" value="Sim"> Sim</label></div></div><div class="f"><label>Parentesco com funcionários da BR Infinite? <em>*</em></label><div class="yn" data-yn="parentesco"><label><input type="radio" name="parentesco" value="Não" data-req> Não</label><label><input type="radio" name="parentesco" value="Sim"> Sim</label></div></div><div class="f"><label for="f-qtd_socios">Quantidade de sócios <em>*</em></label><input id="f-qtd_socios" name="qtd_socios" type="number" data-req min="1"></div><div class="f"><label for="f-qtd_func">Quantidade de funcionários <em>*</em></label><input id="f-qtd_func" name="qtd_func" type="number" data-req min="0"></div></div>
+    <div class="fields" style="margin-top:16px"><div class="f"><label for="f-susep">Registro SUSEP <em>*</em></label><input id="f-susep" name="susep" type="text" data-req ></div></div>
+   </div></details>
+   <details class="acc"><summary>Perfil</summary><div class="in">
+    <div class="fields"><div class="f full"><label for="f-producao">Produção mensal <em>*</em></label><select id="f-producao" name="producao" data-req><option value="">Selecione...</option><option>Sem produção</option><option>Até R$ 20 mil</option><option>De R$ 21 mil a R$ 50 mil</option><option>De R$ 51 mil a R$ 100 mil</option><option>De R$ 101 mil a R$ 200 mil</option><option>Acima de R$ 200 mil</option></select></div></div>
+    <p style="margin:18px 0 10px;font:700 .88rem/1 Montserrat,sans-serif;color:var(--ink)">Distribuição da carteira (%) <em style="color:var(--bz);font-style:normal">*</em></p>
+    <div class="mix"><div class="f"><label for="f-mix_auto">Auto <em>*</em></label><input id="f-mix_auto" name="mix_auto" type="number" data-req min="0" max="100"></div><div class="f"><label for="f-mix_mass">Massificados <em>*</em></label><input id="f-mix_mass" name="mix_mass" type="number" data-req min="0" max="100"></div><div class="f"><label for="f-mix_vida">Vida <em>*</em></label><input id="f-mix_vida" name="mix_vida" type="number" data-req min="0" max="100"></div><div class="f"><label for="f-mix_saude">Saúde <em>*</em></label><input id="f-mix_saude" name="mix_saude" type="number" data-req min="0" max="100"></div></div>
+    <div class="bar" id="mixbar"><span></span></div><small class="muted" id="mixtxt">Preenchido: 0% de 100%</small>
+   </div></details>
+   <details class="acc" data-show="pj"><summary>Quadro societário</summary><div class="in">
+    <div id="socios"></div><button type="button" class="add" id="add-socio">+ Adicionar sócio</button>
+   </div></details>
+   <details class="acc"><summary>Dados bancários</summary><div class="in"><div class="fields"><div class="f full"><label for="f-banco">Banco <em>*</em></label><select id="f-banco" name="banco" data-req><option value="">Selecione...</option><option>001 - Banco do Brasil</option><option>033 - Santander</option><option>077 - Banco Inter</option><option>104 - Caixa Econômica Federal</option><option>208 - BTG Pactual</option><option>212 - Banco Original</option><option>237 - Bradesco</option><option>260 - Nubank</option><option>290 - PagBank</option><option>323 - Mercado Pago</option><option>336 - C6 Bank</option><option>341 - Itaú Unibanco</option><option>380 - PicPay</option><option>748 - Sicredi</option><option>756 - Sicoob</option><option>Outro</option></select></div><div class="f"><label for="f-agencia">Agência (com dígito) <em>*</em></label><input id="f-agencia" name="agencia" type="text" data-req inputmode="numeric"></div><div class="f"><label for="f-conta">Conta (com dígito) <em>*</em></label><input id="f-conta" name="conta" type="text" data-req inputmode="numeric"></div></div><small class="muted" style="display:block;margin-top:10px">A conta precisa estar no nome do corretor ou da corretora cadastrada.</small></div></details>
+   <details class="acc"><summary>Endereço</summary><div class="in"><div class="fields"><div class="f"><label for="f-cep">CEP <em>*</em></label><input id="f-cep" name="cep" type="text" data-req data-mask="cep" inputmode="numeric"><small>Preenchemos o endereço pelo CEP.</small></div><div class="f"><label for="f-endereco">Endereço <em>*</em></label><input id="f-endereco" name="endereco" type="text" data-req ></div><div class="f"><label for="f-numero">Número <em>*</em></label><input id="f-numero" name="numero" type="text" data-req ></div><div class="f"><label for="f-complemento">Complemento</label><input id="f-complemento" name="complemento" type="text" ></div><div class="f"><label for="f-bairro">Bairro <em>*</em></label><input id="f-bairro" name="bairro" type="text" data-req ></div><div class="f"><label for="f-cidade">Cidade <em>*</em></label><input id="f-cidade" name="cidade" type="text" data-req ></div><div class="f"><label for="f-uf">Estado <em>*</em></label><select id="f-uf" name="uf" data-req><option value="">Selecione...</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div></div></div></details>
+   <details class="acc"><summary>Contato</summary><div class="in"><div class="fields"><div class="f"><label for="f-celular">Celular / WhatsApp <em>*</em></label><input id="f-celular" name="celular" type="tel" data-req data-mask="tel" ></div><div class="f"><label for="f-telefone">Telefone fixo</label><input id="f-telefone" name="telefone" type="tel" data-mask="tel" ></div><div class="f"><label for="f-email">E-mail <em>*</em></label><input id="f-email" name="email" type="email" data-req ></div><div class="f"><label for="f-email2">E-mail alternativo</label><input id="f-email2" name="email2" type="email" ></div></div></div></details>
+   <details class="acc"><summary>Novo cadastro ou transferência?</summary><div class="in">
+    <div class="radios" style="margin-top:4px"><label><input type="radio" name="pedido" value="Novo cadastro" checked> Novo cadastro</label><label><input type="radio" name="pedido" value="Transferência"> Transferência de código</label></div>
+    <div class="fields" id="transf" hidden><div class="f full"><label for="f-assessoria_atual">Por qual assessoria você tem código hoje?</label><input id="f-assessoria_atual" name="assessoria_atual" type="text" ></div></div>
+   </div></details>
+   <div class="alert red" id="e2" hidden></div>
+   <div class="nav-btns"><button class="btn out" type="button" data-go="1">Anterior</button><button class="btn" type="button" data-go="3">Continuar</button></div>
+  </section>
+
+  <section class="pane" data-p="3" hidden>
+   <h2>Documentos</h2><p class="muted">Pedimos só o que as seguradoras escolhidas exigem. PDF, JPG ou PNG, até 15 MB cada. No celular, dá para tirar foto na hora.</p>
+   <div id="docs-aviso"></div>
+   <div class="uploads" id="uploads"></div>
+   <div class="radios" style="margin-top:20px"><label style="font-weight:500"><input type="checkbox" id="depois"> Vou mandar alguns documentos depois, pelo WhatsApp do consultor</label></div>
+   <div class="sig"><p style="font:700 .95rem/1 Montserrat,sans-serif;color:var(--ink);margin-bottom:6px">Sua assinatura <em style="color:var(--bz);font-style:normal">*</em></p><p class="muted" style="font-size:.9rem;margin-bottom:10px">Assine com o dedo ou o mouse no quadro abaixo.</p><canvas id="sig" width="900" height="180" aria-label="Quadro de assinatura"></canvas><div class="row"><button type="button" class="btn out sm" id="sig-clear">Limpar</button></div></div>
+   <div class="alert red" id="e3" hidden></div>
+   <div class="nav-btns"><button class="btn out" type="button" data-go="2">Anterior</button><button class="btn" type="button" id="finalizar">Finalizar cadastro</button></div>
+  </section>
+
+  <section class="pane" data-p="4" hidden>
+   <div class="done-box">
+    <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Cadastro recebido!</h2>
+    <p class="lead" style="margin-inline:auto">Agora é com a gente. O seu consultor confere os documentos, encaminha para cada seguradora e liga para você.</p>
+    <div class="cons-list" id="cons"></div>
+    <div class="row" style="justify-content:center;margin-top:28px"><a class="btn wa" id="wa-final" href="#" target="_blank" rel="noopener">Falar com o consultor no WhatsApp</a><a class="btn out" href="../index.html">Voltar ao site</a></div>
+    <p class="muted" style="margin-top:22px;font-size:.92rem">A ferramenta ajuda. O seu consultor aparece.</p>
+   </div>
+  </section>
+ </form>
+</div></main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet"><button class="x" type="button" aria-label="Fechar">×</button><h2 id="mt" style="font-size:1.5rem">Documentos por seguradora</h2><p class="muted">Lista a confirmar com os comerciais onde aparece “a confirmar”.</p><div style="overflow-x:auto"><table class="doc-table" id="doc-table"></table></div></div></div>
+<footer class="foot" id="contato">
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <img src="../assets/img/logo-br-infinite-branco.png" alt="BR Infinite" width="640" height="205">
+    <p>Assessoria comercial, técnica e operacional para corretores de seguros. Há mais de 30 anos.</p>
+    <p style="margin-top:12px;color:#e2c47f">Seguro se vende com gente do seu lado.</p>
+    <div class="social">
+     <a href="https://www.instagram.com/br.infinite/" rel="noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+     <a href="https://www.facebook.com/br.infinite/" rel="noopener" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.5h2V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg></a>
+     <a href="https://www.linkedin.com/company/brinfinite/" rel="noopener" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M12 10.5V17"/></svg></a>
+    </div>
+   </div>
+   <div><h4>Institucional</h4><ul>
+    <li><a href="../index.html">Home</a></li><li><a href="../quem-somos/index.html">Quem somos</a></li><li><a href="../quem-somos/index.html#time">Nosso time</a></li><li><a href="../index.html#como-funciona">Como funciona</a></li><li><a href="../privacidade/index.html">Política de privacidade</a></li>
+   </ul></div>
+   <div><h4>Seguradoras</h4><ul><li><a href="../seguradoras/tokio-marine/index.html">Tokio Marine</a></li><li><a href="../seguradoras/suhai/index.html">Suhai</a></li><li><a href="../seguradoras/mapfre/index.html">Mapfre</a></li><li><a href="../seguradoras/sompo/index.html">Sompo</a></li><li><a href="../seguradoras/novo/index.html">Novo Seguros</a></li><li><a href="../seguradoras/allianz/index.html">Allianz</a></li><li><a href="../seguradoras/youse/index.html">Youse</a></li><li><a href="../seguradoras/pier/index.html">Pier</a></li></ul></div>
+   <div><h4>Para o corretor</h4><ul>
+    <li><a href="../cadastro/index.html">Cadastro nas seguradoras</a></li><li><a data-broker href="#">Área do Corretor</a></li><li><a href="../index.html#infinite-broker">Infinite Broker</a></li><li><a href="../quem-somos/index.html">Campanhas</a></li>
+   </ul></div>
+   <div><h4>Atendimento</h4><ul>
+    <li><a data-wa href="#">WhatsApp</a> <span class="prov">provisório</span></li>
+    <li><a data-email href="#">e-mail</a></li>
+    <li>Brasília · DF (matriz)<span class="addr">Endereço <span class="prov">provisório</span></span></li>
+    <li>Mato Grosso do Sul<span class="addr">Endereço <span class="prov">provisório</span></span></li>
+    <li>São Paulo<span class="addr">Endereço <span class="prov">provisório</span></span></li>
+   </ul></div>
+  </div>
+  <div class="big-mark" aria-hidden="true">BR Infinite</div>
+  <div class="legal">
+   <span>© <span id="ano">2026</span> BR Infinite Assessoria de Seguros · CNPJ 00.000.000/0001-00 · SUSEP 00000000 <span class="prov">provisório</span></span>
+   <a href="../privacidade/index.html">Política de privacidade</a>
+  </div>
+ </div>
+</footer>
+<a class="wa-float" data-wa href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.2c.2 2.8 2.9 5.5 5.7 5.7l1.1-1.4-2-1-1 .7c-1-.4-1.8-1.2-2.2-2.2l.7-1-1-2z"/></svg></a>
+<script src="../assets/js/dados.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/motion.js"></script>
+<script src="../assets/js/cadastro.js"></script>
+</body>
+</html>
