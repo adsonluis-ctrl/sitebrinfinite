@@ -46,7 +46,7 @@
     el.classList.add("split");
   }
   if (!reduce) {
-    $$(".hero2 h1, .hero h1, .ins-hero h1, .big, .finale h2, .panel3 h3").forEach(splitWords);
+    $$(".hero2 h1, .hero h1, .ins-hero h1, .qs-hero h1, .big, .finale h2, .panel3 h3").forEach(splitWords);
     $$(".hero2 .pic:not(.infx), .hero .photo, .fronts .ph, .ins-photo").forEach(function (p) { p.classList.add("reveal"); });
     // manifesto
     $$(".mani p").forEach(function (p) {
@@ -204,36 +204,55 @@
   })();
 
 
-  /* ---------- seguradoras girando no infinito ---------- */
+  /* ---------- seguradoras girando no infinito (suave) + janela ao clicar ---------- */
   (function () {
     var orbit = D.querySelector(".orbit"); if (!orbit) return;
     var path = orbit.querySelector(".orb-inf .base"), bs = $$(".ob", orbit), infos = $$(".oi");
-    var L = path.getTotalLength(), t = 0, paused = false, last = 0, visible = true, run = !reduce;
-    function pick(slug) {
-      bs.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-seg") === slug); });
-      infos.forEach(function (o) { o.classList.toggle("on", o.getAttribute("data-seg") === slug); });
-    }
+    var L = path.getTotalLength(), t = 0, speed = 1, target = 1, last = 0, visible = true;
     function place() {
       if (W.innerWidth < 1024) return;
-      var w = orbit.clientWidth, h = orbit.clientHeight, sx = w / 600, sy = h / 260 * (260 / 300);
-      var oy = (h - 260 * sx) / 2;
+      var w = orbit.clientWidth, h = orbit.clientHeight, s = w / 600, oy = (h - 260 * s) / 2;
       bs.forEach(function (b, i) {
         var pt = path.getPointAtLength(((t + i / bs.length) % 1) * L);
-        b.style.transform = "translate3d(" + (pt.x * sx).toFixed(1) + "px," + (pt.y * sx + oy).toFixed(1) + "px,0)";
+        b.style.transform = "translate3d(" + (pt.x * s).toFixed(1) + "px," + (pt.y * s + oy).toFixed(1) + "px,0)";
       });
     }
     function loop(now) {
-      if (last && !paused && visible && run) t = (t + (now - last) / 60000) % 1; // uma volta por minuto
-      last = now; place(); requestAnimationFrame(loop);
+      var dt = last ? Math.min(now - last, 50) : 0; last = now;
+      speed += (target - speed) * Math.min(1, dt / 450);          // acelera e desacelera devagar
+      if (visible && !reduce) t = (t + speed * dt / 90000) % 1;    // uma volta a cada 90 s
+      place(); requestAnimationFrame(loop);
+    }
+    orbit.addEventListener("mouseenter", function () { target = .15; });
+    orbit.addEventListener("mouseleave", function () { target = 1; });
+    if ("IntersectionObserver" in W) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(orbit);
+    requestAnimationFrame(loop);
+
+    // janela com os detalhes da seguradora
+    var modal = D.createElement("div"); modal.className = "segmodal"; modal.hidden = true;
+    modal.innerHTML = '<div class="sm-box" role="dialog" aria-modal="true" aria-labelledby="sm-t"><button class="sm-x" type="button" aria-label="Fechar">×</button><div class="sm-body"></div></div>';
+    D.body.appendChild(modal);
+    var body = modal.querySelector(".sm-body"), opener = null;
+    function open(slug, btn) {
+      var info = infos.filter(function (o) { return o.getAttribute("data-seg") === slug; })[0]; if (!info) return;
+      var img = btn.querySelector("img");
+      body.innerHTML = '<div class="sm-logo"><img src="' + img.getAttribute("src") + '" alt=""></div>' +
+        '<h3 id="sm-t">' + info.querySelector("b").textContent + "</h3>" + info.querySelector(".oi-tag").outerHTML +
+        '<p class="sm-l">O que dá para vender</p>' + info.querySelector(".oi-chips").outerHTML +
+        '<div class="sm-links">' + info.querySelector(".oi-links").innerHTML.replace("Ver página →", "Ver página da seguradora") +
+        '<a class="sm-doc" href="documentos/index.html#' + slug + '">Documentos</a></div>';
+      opener = btn; modal.hidden = false; requestAnimationFrame(function () { modal.classList.add("on"); });
+      modal.querySelector(".sm-x").focus(); D.documentElement.style.overflow = "hidden";
+    }
+    function close() {
+      modal.classList.remove("on"); D.documentElement.style.overflow = "";
+      setTimeout(function () { modal.hidden = true; }, 280); if (opener) opener.focus();
     }
     bs.forEach(function (b) {
-      b.addEventListener("mouseenter", function () { paused = true; pick(b.getAttribute("data-seg")); });
-      b.addEventListener("focus", function () { pick(b.getAttribute("data-seg")); });
-      b.addEventListener("mouseleave", function () { paused = false; });
+      b.addEventListener("click", function (e) { e.preventDefault(); open(b.getAttribute("data-seg"), b); });
     });
-    if ("IntersectionObserver" in W) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(orbit);
-    pick(bs[0].getAttribute("data-seg"));
-    requestAnimationFrame(loop);
+    modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest(".sm-x")) close(); });
+    D.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) close(); });
   })();
 
   /* ---------- depoimentos em cena ---------- */
@@ -273,7 +292,7 @@
   function go() {
     if (started) return; started = true;
     $$(".split").forEach(function (el, k) {
-      if (el.closest(".hero2, .hero, .ins-hero")) { el.style.setProperty("--d", (120 + k * 60) + "ms"); requestAnimationFrame(function () { el.classList.add("on"); }); }
+      if (el.closest(".hero2, .hero, .ins-hero, .qs-hero")) { el.style.setProperty("--d", (120 + k * 60) + "ms"); requestAnimationFrame(function () { el.classList.add("on"); }); }
       else watch(el);
     });
     $$(".hero2 .reveal, .hero .reveal").forEach(function (el) { requestAnimationFrame(function () { el.classList.add("in"); }); });
