@@ -1260,3 +1260,20 @@ html .qs-nums b .v{font:inherit!important;color:inherit!important}
 /* hero: tudo espera a abertura sair (classe .play) e entra junto com o desenho do infinito */
 .js .hero2:not(.play) .in-1,.js .hero2:not(.play) .in-2,.js .hero2:not(.play) .in-3,.js .hero2:not(.play) .in-4{animation-play-state:paused}
 .js .hero2:not(.play) svg.infbig .bi-f,.js .hero2:not(.play) svg.infbig .bi-b,.js .hero2:not(.play) svg.infbig .bi-sh{animation-play-state:paused}
+/* chamada final: fundo branco e infinito fino em movimento */
+.finale.light{background:#fff}
+html .finale.light .inf2 .base{stroke:rgba(136,90,21,.28);stroke-width:1.3}
+html .finale.light .inf2 .halo{stroke:rgba(184,134,46,.12)}
+html .finale.light .inf2 .run{stroke:#b8862e;stroke-width:2.4}
+html .finale .inf2{width:min(460px,72vw)}
+#depoimentos+.finale{border-top:0}
+html .finale .inf2 path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+html .finale .inf2 .run,html .finale .inf2 .halo{stroke-dasharray:.14 .86;animation:infRun 6s linear infinite}
+html .finale .inf2 .halo{stroke-width:10}
+html .finale .inf2 path{vector-effect:none}
+html .finale.light .inf2 .base{stroke-width:1.6}
+html .finale.light .inf2 .run{stroke-width:3}
+html .finale .inf2 .halo{stroke-width:12}
+html .orb-inf path{vector-effect:none}
+html .orb-inf .base{stroke-width:.7}
+html .orb-inf .run{stroke-width:1.3}
