@@ -1208,3 +1208,20 @@ html svg.infbig .bi-sh{opacity:.15}
 @keyframes biFill{to{fill-opacity:1;stroke-opacity:0}}
 html svg.brinf .bi-f,html svg.brinf .bi-b{stroke-linejoin:round;shape-rendering:geometricPrecision}
 @media (prefers-reduced-motion:reduce){html svg.brinf .bi-f,html svg.brinf .bi-b{stroke:none}}
+
+/* contato: autorização e botão centralizados */
+.ct-form label.ct-ok{justify-content:center;text-align:left}
+.ct-form .btn{align-self:center}
+/* menu: texto dos cards escuros centralizado */
+.drop .menu a.m2c{text-align:center;align-items:center}
+.m2doc{align-self:center}
+
+/* "O que somos": só o contorno do infinito (linha fina) */
+html svg.qs-inf .bi-f,html svg.qs-inf .bi-b{fill-opacity:0!important;stroke-width:.9;animation:biDraw 2.6s cubic-bezier(.65,0,.35,1) .2s forwards!important}
+html svg.qs-inf .bi-f{stroke:rgba(255,255,255,.28)}
+html svg.qs-inf .bi-b{stroke:rgba(202,161,85,.6)}
+html svg.qs-inf .bi-sh{display:none}
+
+/* "Seja parceiro": infinito no canto, cortado pela borda */
+html .cta-inf{width:min(820px,78%);right:-22%;top:auto;bottom:-38%;transform:none}
+@media(max-width:700px){html .cta-inf{width:150%;right:-60%;bottom:-30%}}
