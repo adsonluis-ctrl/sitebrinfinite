@@ -1225,3 +1225,7 @@ html svg.qs-inf .bi-sh{display:none}
 /* "Seja parceiro": infinito no canto, cortado pela borda */
 html .cta-inf{width:min(820px,78%);right:-22%;top:auto;bottom:-38%;transform:none}
 @media(max-width:700px){html .cta-inf{width:150%;right:-60%;bottom:-30%}}
+/* hero: frase de apoio maior */
+.hero2 .kick{font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--bz);font-weight:500;margin-bottom:16px;letter-spacing:-.01em}
+/* sem o caminho "Início / ..." no topo das páginas */
+.crumb{display:none!important}
