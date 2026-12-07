@@ -326,6 +326,7 @@
   var started = false;
   function go() {
     if (started) return; started = true;
+    var h2 = D.querySelector(".hero2"); if (h2) h2.classList.add("play");
     $$(".split").forEach(function (el, k) {
       if (el.closest(".hero2, .hero, .ins-hero, .qs-hero")) { el.style.setProperty("--d", (120 + k * 60) + "ms"); requestAnimationFrame(function () { el.classList.add("on"); }); }
       else watch(el);
