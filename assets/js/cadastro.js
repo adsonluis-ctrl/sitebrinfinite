@@ -256,15 +256,5 @@
   pick.addEventListener("click", aplicaTipo);
   restaura();
 
-  /* ---------- modal: documentos por seguradora ---------- */
-  var modal = $("#modal");
-  $("#doc-table").innerHTML = "<thead><tr><th>Seguradora</th><th>Aceita</th><th>Pessoa física</th><th>Pessoa jurídica</th></tr></thead><tbody>" + SEG.map(function (s) {
-    var ac = s.pf === true ? "PF e PJ" : s.pf === false ? "Só PJ" : "A confirmar";
-    return "<tr><td><b>" + esc(s.nome) + "</b>" + (s.docsOk ? "" : '<br><span class="prov">a confirmar</span>') + "</td><td>" + ac + "</td><td>" + (s.pf ? esc(s.pfDocs.join(", ")) : "—") + "</td><td>" + esc(s.pjDocs.join(", ")) + "</td></tr>";
-  }).join("") + "</tbody>";
-  function fecha() { modal.hidden = true; $("#ver-docs").focus(); }
-  $("#ver-docs").addEventListener("click", function () { modal.hidden = false; modal.querySelector(".x").focus(); });
-  modal.querySelector(".x").addEventListener("click", fecha);
-  modal.addEventListener("click", function (e) { if (e.target === modal) fecha(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) fecha(); });
+  /* documentos por seguradora: agora numa página própria (../documentos/) */
 })();

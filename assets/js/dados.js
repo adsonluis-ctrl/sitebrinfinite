@@ -210,5 +210,29 @@ window.SEGURADORAS = [
    "foto": "",
    "whatsapp": ""
   }
+ },
+ {
+  "slug": "allseg",
+  "nome": "Allseg",
+  "logo": "allseg.png",
+  "pf": null,
+  "docsOk": false,
+  "pfDocs": [],
+  "pjDocs": [
+   "CNPJ",
+   "Contrato social",
+   "Inscrição municipal",
+   "RG e CPF dos sócios",
+   "Simples Nacional",
+   "SUSEP",
+   "SUSEP do sócio",
+   "Comprovante bancário",
+   "Comprovante de endereço"
+  ],
+  "consultor": {
+   "nome": "",
+   "foto": "",
+   "whatsapp": ""
+  }
  }
 ];

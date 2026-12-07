@@ -166,7 +166,7 @@
     prog.style.transform = "scaleX(" + (dh > 0 ? y / dh : 0).toFixed(4) + ")";
     if (reduce) return;
     if (mani && live.has(mani)) {
-      var r = mani.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh), 0, 1), n = Math.round(p * 1.7 * maniWords.length);
+      var r = mani.getBoundingClientRect(), p = clamp((vh * .9 - r.top) / (vh * .55 + r.height * .5), 0, 1), n = Math.round(p * maniWords.length);
       for (var i = 0; i < maniWords.length; i++) maniWords[i].classList.toggle("lit", i < n);
     }
     if (flow && live.has(flow)) {
@@ -201,6 +201,39 @@
       r.addEventListener("mouseenter", function () { pick(r.getAttribute("data-seg")); });
       r.addEventListener("focus", function () { pick(r.getAttribute("data-seg")); });
     });
+  })();
+
+
+  /* ---------- seguradoras girando no infinito ---------- */
+  (function () {
+    var orbit = D.querySelector(".orbit"); if (!orbit) return;
+    var path = orbit.querySelector(".orb-inf .base"), bs = $$(".ob", orbit), infos = $$(".oi");
+    var L = path.getTotalLength(), t = 0, paused = false, last = 0, visible = true, run = !reduce;
+    function pick(slug) {
+      bs.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-seg") === slug); });
+      infos.forEach(function (o) { o.classList.toggle("on", o.getAttribute("data-seg") === slug); });
+    }
+    function place() {
+      if (W.innerWidth < 1024) return;
+      var w = orbit.clientWidth, h = orbit.clientHeight, sx = w / 600, sy = h / 260 * (260 / 300);
+      var oy = (h - 260 * sx) / 2;
+      bs.forEach(function (b, i) {
+        var pt = path.getPointAtLength(((t + i / bs.length) % 1) * L);
+        b.style.transform = "translate3d(" + (pt.x * sx).toFixed(1) + "px," + (pt.y * sx + oy).toFixed(1) + "px,0)";
+      });
+    }
+    function loop(now) {
+      if (last && !paused && visible && run) t = (t + (now - last) / 60000) % 1; // uma volta por minuto
+      last = now; place(); requestAnimationFrame(loop);
+    }
+    bs.forEach(function (b) {
+      b.addEventListener("mouseenter", function () { paused = true; pick(b.getAttribute("data-seg")); });
+      b.addEventListener("focus", function () { pick(b.getAttribute("data-seg")); });
+      b.addEventListener("mouseleave", function () { paused = false; });
+    });
+    if ("IntersectionObserver" in W) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(orbit);
+    pick(bs[0].getAttribute("data-seg"));
+    requestAnimationFrame(loop);
   })();
 
   /* ---------- depoimentos em cena ---------- */
