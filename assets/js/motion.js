@@ -210,11 +210,11 @@
   /* ---------- seguradoras girando no infinito (suave) + janela ao clicar ---------- */
   (function () {
     var orbit = D.querySelector(".orbit"); if (!orbit) return;
-    var path = orbit.querySelector(".orb-inf .guide"), bs = $$(".ob", orbit), infos = $$(".oi");
+    var path = orbit.querySelector(".orb-inf .guide") || orbit.querySelector(".orb-inf .base"), bs = $$(".ob", orbit), infos = $$(".oi");
     var L = path.getTotalLength(), t = 0, speed = 1, target = 1, last = 0, visible = true;
     function place() {
       if (W.innerWidth < 1024) return;
-      var w = orbit.clientWidth, h = orbit.clientHeight, s = w / 600, oy = (h - 300 * s) / 2;
+      var w = orbit.clientWidth, h = orbit.clientHeight, s = w / 600, vbh = path.ownerSVGElement.viewBox.baseVal.height || 300, oy = (h - vbh * s) / 2;
       bs.forEach(function (b, i) {
         var pt = path.getPointAtLength(((t + i / bs.length) % 1) * L);
         b.style.transform = "translate3d(" + (pt.x * s).toFixed(1) + "px," + (pt.y * s + oy).toFixed(1) + "px,0)";
