@@ -3,11 +3,11 @@
    (só opacidade e deslocamento, sem filtros, sem efeitos contínuos pesados). */
 :root{--night:#141213;--gold:#caa155;--ease:cubic-bezier(.2,.7,.2,1)}
 
-/* cantos com arredondamento leve (4px) em todo o site */
-*,*::before,*::after{border-radius:var(--rr,4px)!important}
+/* cantos arredondados (10px) em todo o site */
+*,*::before,*::after{border-radius:var(--rr,10px)!important}
 /* células de grades com linhas finas ficam retas; o contorno externo é que arredonda */
 .segs2 a,.fronts>article,.ofc>div,.nums>div,.fronts .logos span,.fronts .tasks span,.mock .ln .tr,.mock .ln .tr i,.flow::before,.flow::after,.progress,.dots button::before{--rr:0}
-.segs2 a *,.fronts>article *,.ofc>div *,.nums>div *,.panel3 *{--rr:4px}
+.segs2 a *,.fronts>article *,.ofc>div *,.nums>div *,.panel3 *{--rr:10px}
 .segs2,.fronts,.ofc,.fronts .logos,.fronts .tasks{overflow:hidden}
 .traco{display:none!important}
 
@@ -394,3 +394,27 @@ h1,h2,h3{font-weight:500}
  .infx .base{animation:none;stroke-dashoffset:0}
  ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
+
+/* ===== infinito grande atravessando o hero ===== */
+.hero2{position:relative;overflow:hidden;isolation:isolate}
+.hero2 .wrap{grid-template-columns:1fr;position:relative;z-index:1}
+.hero2 .wrap>div:first-child{max-width:640px}
+.hero2 .infbig{position:absolute;z-index:0;top:50%;right:-14%;width:min(1500px,104vw);transform:translateY(-50%);pointer-events:none;overflow:visible}
+.infbig path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.infbig .base{stroke:rgba(202,161,85,.55);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:infDraw 2.2s cubic-bezier(.65,0,.35,1) .2s forwards}
+.infbig .halo,.infbig .run{stroke-dasharray:.07 .93;opacity:0;animation:infRun 9s linear 2s infinite,infOn .8s ease 2s forwards}
+.infbig .halo{stroke:rgba(202,161,85,.16);stroke-width:14}
+.infbig .run{stroke:url(#ig);stroke-width:2.6}
+@media(max-width:900px){.hero2 .infbig{width:190vw;right:-60%;top:34%;opacity:.7}}
+@media (prefers-reduced-motion:reduce){.infbig .base{animation:none;stroke-dashoffset:0}.infbig .halo,.infbig .run{animation:none;opacity:1}}
+.hero2{min-height:min(760px,calc(100svh - 72px - 100px));display:flex;align-items:center}
+.hero2>.wrap{width:min(var(--max),100% - 40px)}
+/* blocos de página e linhas divisórias não arredondam */
+html .top,html .top .wrap,html .hero2,html .band,html .marq,html .mani,html .foot,html .dark,html .progress,html .hero2 .figs,html .hero2 .figs>div,html .nums,html .nums>div,html .legal,html .flow,html .burger .panel{border-radius:0!important}
+/* infinito do hero: posição e traço em unidades do desenho (sem non-scaling) */
+.hero2 .infbig{left:26%;right:auto;width:max(980px,90vw);top:52%}
+.infbig path{vector-effect:none}
+.infbig .base{stroke-width:.6}
+.infbig .halo{stroke-width:6}
+.infbig .run{stroke-width:1.3}
+@media(max-width:900px){.hero2 .infbig{left:-30%;width:180vw;top:30%}.infbig .base{stroke-width:1}.infbig .run{stroke-width:2}}
