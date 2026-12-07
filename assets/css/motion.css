@@ -1151,9 +1151,9 @@ html .ins-logo,html .sm-lg,html .dp-logo,html .sm-logo,html .seg-logo{padding:6p
    - depois: um brilho atravessa a fita a cada 7 s (só transform) */
 html svg.brinf{--bif:rgba(202,161,85,.42);--bib:rgba(202,161,85,.22);--bis:rgba(226,196,127,.9);overflow:visible}
 html svg.brinf path.guide{fill:none!important;stroke:none!important}
-html svg.brinf path.bi-f,html svg.brinf path.bi-b{stroke:var(--bis);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;animation:biDraw 2.2s cubic-bezier(.65,0,.35,1) .2s forwards,biFill 1.2s ease 1.6s forwards}
-html svg.brinf path.bi-f{fill:var(--bif)}
-html svg.brinf path.bi-b{fill:var(--bib);animation-delay:.45s,1.8s}
+html svg.brinf .bi-f,html svg.brinf .bi-b{stroke:var(--bis);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;animation:biDraw 2.2s cubic-bezier(.65,0,.35,1) .2s forwards,biFill 1.2s ease 1.6s forwards}
+html svg.brinf .bi-f{fill:var(--bif)}
+html svg.brinf .bi-b{fill:var(--bib);animation-delay:.45s,1.8s}
 @keyframes biDraw{to{stroke-dashoffset:0}}
 @keyframes biFill{to{fill-opacity:1;stroke-opacity:.25}}
 html svg.brinf .bi-sh{animation:biShine 7s cubic-bezier(.45,0,.2,1) 2.6s infinite;opacity:.55}
@@ -1165,10 +1165,35 @@ html svg.m2svg.brinf{--bif:rgba(202,161,85,.55);--bib:rgba(202,161,85,.28);--bis
 html .sm-side svg.brinf{--bif:rgba(136,90,21,.12);--bib:rgba(136,90,21,.06);--bis:rgba(136,90,21,.35)}
 /* abertura */
 .loader .in svg.brinf{width:min(300px,60vw);--bif:rgba(202,161,85,.9);--bib:rgba(202,161,85,.5)}
-.loader .in svg.brinf path.bi-f,.loader .in svg.brinf path.bi-b{animation-duration:1.3s,.6s;animation-delay:.1s,1s}
-@media (prefers-reduced-motion:reduce){html svg.brinf path.bi-f,html svg.brinf path.bi-b{animation:none;stroke-dashoffset:0;fill-opacity:1}html svg.brinf .bi-sh{animation:none;opacity:0}}
+.loader .in svg.brinf .bi-f,.loader .in svg.brinf .bi-b{animation-duration:1.3s,.6s;animation-delay:.1s,1s}
+@media (prefers-reduced-motion:reduce){html svg.brinf .bi-f,html svg.brinf .bi-b{animation:none;stroke-dashoffset:0;fill-opacity:1}html svg.brinf .bi-sh{animation:none;opacity:0}}
 /* hero: infinito do logo bem sutil (é muito grande) */
 html svg.infbig{--bif:rgba(136,90,21,.055);--bib:rgba(136,90,21,.03);--bis:rgba(136,90,21,.35)}
 html svg.infbig .bi-sh{opacity:.22}
 html svg.orb-inf{--bif:rgba(136,90,21,.08);--bib:rgba(136,90,21,.045)}
 html .tx-inf.brinf{--bif:rgba(202,161,85,.2);--bib:rgba(202,161,85,.1)}
+
+/* ===== cores do infinito no padrão do rebranding =====
+   escuro: fita branca + dourada (versão negativa) · claro: fita preta + dourada, suaves */
+html svg.brinf{--bif:rgba(255,255,255,.16);--bib:rgba(202,161,85,.5);--bis:rgba(226,196,127,.85)}
+html svg.infbig,html svg.ins-inf,html .finale.light svg.inf2,html .sm-side svg.brinf{--bif:rgba(20,18,19,.07);--bib:rgba(184,134,46,.16);--bis:rgba(136,90,21,.4)}
+html svg.infbig{--bif:rgba(20,18,19,.045);--bib:rgba(184,134,46,.1)}
+html .finale.light svg.inf2{--bif:rgba(20,18,19,.85);--bib:#b8862e;--bis:rgba(20,18,19,.6)}
+html .tx-inf.brinf{--bif:rgba(255,255,255,.08);--bib:rgba(202,161,85,.28)}
+html svg.m2svg.brinf{--bif:rgba(255,255,255,.9);--bib:#caa155}
+.loader .in svg.brinf{--bif:#fff;--bib:#caa155}
+html svg.brinf .bi-f,html svg.brinf .bi-b{stroke-width:1}
+
+/* letras grandes preenchidas (o contorno mostrava as sobreposições da fonte) */
+html .ofc .uf{-webkit-text-stroke:0!important;color:rgba(136,90,21,.22);transition:color .45s,transform .7s var(--ease)}
+html .ofc>div:hover .uf{color:var(--gold)}
+html .ed-n{-webkit-text-stroke:0!important;color:#e3d8c3}
+html .ed-cols>div:hover .ed-n{color:var(--bz)}
+
+/* menu quase transparente no topo da página; fica branco ao rolar */
+.top{transition:background .4s ease,border-color .4s ease,box-shadow .4s ease}
+.top.at-top{background:rgba(255,255,255,.28);border-color:transparent;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.top.at-top:has(details[open]){background:#fff}
+/* o topo da página passa por trás do menu, para a transparência aparecer */
+main>section:first-child{margin-top:-81px;border-top:81px solid transparent;background-clip:border-box}
+.cad{margin-top:0}

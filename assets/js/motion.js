@@ -134,6 +134,14 @@
     W.addEventListener("load", fit);
   })();
 
+
+  /* menu quase transparente no topo */
+  (function () {
+    var top = D.querySelector(".top"); if (!top) return;
+    function upd() { top.classList.toggle("at-top", W.scrollY < 24); }
+    W.addEventListener("scroll", upd, { passive: true }); upd();
+  })();
+
   /* ---------- revelar e contar ---------- */
   function count(el) {
     var end = parseFloat(el.getAttribute("data-count")), pre = el.getAttribute("data-pre") || "", out = el.querySelector(".v") || el;
