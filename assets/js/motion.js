@@ -46,8 +46,8 @@
     el.classList.add("split");
   }
   if (!reduce) {
-    $$(".hero2 h1, .hero h1, .big, .finale h2, .panel3 h3").forEach(splitWords);
-    $$(".hero2 .pic:not(.infx), .hero .photo, .fronts .ph").forEach(function (p) { p.classList.add("reveal"); });
+    $$(".hero2 h1, .hero h1, .ins-hero h1, .big, .finale h2, .panel3 h3").forEach(splitWords);
+    $$(".hero2 .pic:not(.infx), .hero .photo, .fronts .ph, .ins-photo").forEach(function (p) { p.classList.add("reveal"); });
     // manifesto
     $$(".mani p").forEach(function (p) {
       (function walk(node, gold) {
@@ -71,6 +71,65 @@
     var k = $$(":scope > .rv", el.parentNode).indexOf(el);
     if (k > 0) el.style.setProperty("--rd", Math.min(k, 5) * 80 + "ms");
   });
+
+
+  /* ---------- infinito do hero: o texto fica dentro da volta ----------
+     Mede o bloco de texto e dimensiona o símbolo para que a volta envolva o texto.
+     No celular o símbolo fica na vertical (texto na volta de cima). */
+  (function () {
+    var hero = D.querySelector(".hero2"), svg = hero && hero.querySelector(".infbig");
+    if (!svg) return;
+    var box = hero.querySelector(".wrap > div"), paths = $$("path", svg);
+    var H_D = paths[0].getAttribute("d");
+    var V_D = H_D.replace(/(-?\d*\.?\d+)[ ,](-?\d*\.?\d+)/g, "$2 $1"); // troca x e y: infinito em pé
+    var geo = {};
+    function measure(vert) {
+      var key = vert ? "v" : "h"; if (geo[key]) return geo[key];
+      var p = paths[0], L = p.getTotalLength(), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (var i = 0; i <= 400; i++) {
+        var pt = p.getPointAtLength(L * i / 400);
+        if (vert ? pt.y > 300.5 : pt.x > 300.5) continue; // só a primeira volta
+        x0 = Math.min(x0, pt.x); x1 = Math.max(x1, pt.x); y0 = Math.min(y0, pt.y); y1 = Math.max(y1, pt.y);
+      }
+      return (geo[key] = { w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, top: y0 });
+    }
+    var mode = "";
+    function fit() {
+      // tablet e celular: sem o infinito no hero
+      if (W.innerWidth < 1024) { box.style.marginLeft = ""; hero.style.paddingTop = hero.style.paddingBottom = ""; return; }
+      var vert = false, m = "h";
+      if (m !== mode) {
+        mode = m;
+        svg.setAttribute("viewBox", vert ? "0 0 260 600" : "0 0 600 260");
+        paths.forEach(function (p) { p.setAttribute("d", vert ? V_D : H_D); });
+        geo = {};
+      }
+      var g = measure(vert);
+      box.style.marginLeft = ""; hero.style.paddingTop = hero.style.paddingBottom = "";
+      var r = box.getBoundingClientRect();
+      // um retângulo cabe numa elipse se ela for ~1,45x maior que ele (√2 + folga)
+      var k = vert ? 1.18 : 1.42, s = Math.max(r.width * k / g.w, r.height * k / g.h);
+      var loopW = g.w * s, loopH = g.h * s;
+      // espaço em cima e embaixo para a volta caber inteira
+      var padV = Math.max(40, (loopH - r.height) / 2 + (vert ? 16 : 28));
+      hero.style.paddingTop = padV + "px"; hero.style.paddingBottom = (vert ? padV * .35 : padV) + "px";
+      // no computador, empurra o texto para a direita se a volta encostar na borda
+      if (!vert) {
+        var wr = box.parentNode.getBoundingClientRect(), need = 24 + (loopW - r.width) / 2;
+        if (r.left < need) box.style.marginLeft = (need - wr.left) + "px";
+      }
+      r = box.getBoundingClientRect();
+      var hr = hero.getBoundingClientRect();
+      svg.style.right = "auto"; svg.style.transform = "none";
+      svg.style.width = (vert ? 260 : 600) * s + "px";
+      svg.style.left = (r.left - hr.left + r.width / 2 - g.cx * s) + "px";
+      svg.style.top = (r.top - hr.top + r.height / 2 - g.cy * s) + "px";
+    }
+    var t; W.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(fit, 120); });
+    fit();
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(fit);
+    W.addEventListener("load", fit);
+  })();
 
   /* ---------- revelar e contar ---------- */
   function count(el) {
@@ -107,7 +166,7 @@
     prog.style.transform = "scaleX(" + (dh > 0 ? y / dh : 0).toFixed(4) + ")";
     if (reduce) return;
     if (mani && live.has(mani)) {
-      var r = mani.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh), 0, 1), n = Math.round(p * 1.2 * maniWords.length);
+      var r = mani.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh), 0, 1), n = Math.round(p * 1.7 * maniWords.length);
       for (var i = 0; i < maniWords.length; i++) maniWords[i].classList.toggle("lit", i < n);
     }
     if (flow && live.has(flow)) {
@@ -128,6 +187,21 @@
   }
   W.addEventListener("scroll", queue, { passive: true });
   W.addEventListener("resize", function () { vh = W.innerHeight; queue(); });
+
+
+  /* ---------- seguradoras: lista + painel ---------- */
+  (function () {
+    var rows = $$(".seg-row"), panes = $$(".seg-pane");
+    if (!rows.length || !panes.length) return;
+    function pick(slug) {
+      rows.forEach(function (r) { r.classList.toggle("on", r.getAttribute("data-seg") === slug); });
+      panes.forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-seg") === slug); });
+    }
+    rows.forEach(function (r) {
+      r.addEventListener("mouseenter", function () { pick(r.getAttribute("data-seg")); });
+      r.addEventListener("focus", function () { pick(r.getAttribute("data-seg")); });
+    });
+  })();
 
   /* ---------- depoimentos em cena ---------- */
   $$("[data-scene]").forEach(function (box) {
@@ -166,7 +240,7 @@
   function go() {
     if (started) return; started = true;
     $$(".split").forEach(function (el, k) {
-      if (el.closest(".hero2, .hero")) { el.style.setProperty("--d", (120 + k * 60) + "ms"); requestAnimationFrame(function () { el.classList.add("on"); }); }
+      if (el.closest(".hero2, .hero, .ins-hero")) { el.style.setProperty("--d", (120 + k * 60) + "ms"); requestAnimationFrame(function () { el.classList.add("on"); }); }
       else watch(el);
     });
     $$(".hero2 .reveal, .hero .reveal").forEach(function (el) { requestAnimationFrame(function () { el.classList.add("in"); }); });
