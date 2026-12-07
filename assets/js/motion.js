@@ -254,10 +254,9 @@
       var INF = "M300 130C370 26 562 18 562 130S370 234 300 130 38 18 38 130s192 104 262 0z";
       body.innerHTML = '<div class="sm-side">' + (brinf("sm-inf") || "") + '<div class="sm-lg"><img src="' + img.getAttribute("src") + '" alt=""></div></div>' +
         '<div class="sm-main"><h3 id="sm-t">' + nome + '</h3>' +
-        '<div class="sm-facts"><div><b>' + (ramos.length || "—") + '</b><small>ramos</small></div><div><b>' + atende + '</b><small>quem pode ter código</small></div><div><b>' + docs + '</b><small>documentos (PJ)</small></div></div>' +
+        '<p class="sm-l">O que dá para vender</p>' +
         (ramos.length ? '<ul class="sm-ramos">' + ramos.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>" : '<p class="muted">Ramos em confirmação com a seguradora.</p>') +
-        '<a class="sm-cta" href="cadastro/index.html#' + slug + '">Cadastrar na ' + nome + '</a>' +
-        '<div class="sm-sub"><a href="seguradoras/' + slug + '/index.html">Ver página</a><a href="documentos/index.html#' + slug + '">Documentos</a></div></div>';
+        '<a class="sm-cta" href="seguradoras/' + slug + '/index.html">Cadastrar na ' + nome + '</a></div>';
       opener = btn; modal.hidden = false; requestAnimationFrame(function () { modal.classList.add("on"); });
       modal.querySelector(".sm-x").focus(); D.documentElement.style.overflow = "hidden";
     }
