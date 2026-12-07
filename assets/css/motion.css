@@ -418,3 +418,52 @@ html .top,html .top .wrap,html .hero2,html .band,html .marq,html .mani,html .foo
 .infbig .halo{stroke-width:6}
 .infbig .run{stroke-width:1.3}
 @media(max-width:900px){.hero2 .infbig{left:-30%;width:180vw;top:30%}.infbig .base{stroke-width:1}.infbig .run{stroke-width:2}}
+
+/* ===== celular: tudo centralizado ===== */
+@media(max-width:700px){
+ /* textos e títulos */
+ .hero2 .wrap>div:first-child,.hero .rv,.sec-head,.sec-head>div,.head,.statement,.mani .wrap,.finale .wrap,.quotewrap>div,.cad-top>div{text-align:center;margin-inline:auto}
+ .big,.finale h2,.mani p,.hero h1,.hero2 h1,.hero .lead,.hero2 .lead,.head .lead,.sec-head p,.finale p,.mani p{margin-inline:auto}
+ .sec-head{flex-direction:column;align-items:center;gap:20px}
+ .eyebrow,.kicker,.hero2 .kick,.crumb{text-align:center;justify-content:center}
+ .mani .sig{text-align:center}
+ /* botões */
+ .row,.hero2 .row,.finale .row,.panel3 .t .row,.center .row,.row.center{justify-content:center}
+ .hero2 .row .btn,.finale .row .btn{width:100%;max-width:320px}
+ /* números do hero */
+ .hero2 .figs{margin-inline:auto;text-align:center}
+ .hero2 .figs>div{padding:16px 8px 0}
+ /* três frentes */
+ .panel3 .t{align-items:center;text-align:center}
+ .panel3 p{margin-inline:auto}
+ .panel3 .v{justify-items:center}
+ .panel3 .tasks span{justify-content:center}
+ /* números */
+ .nums>div{text-align:center;padding:24px 8px 20px!important}
+ .nums p{margin-inline:auto}
+ /* seguradoras */
+ .segs2 span{left:0;right:0;text-align:center}
+ /* como funciona: passos centralizados, sem a linha lateral */
+ .flow{padding:0;gap:30px}
+ .flow::before,.flow::after{display:none}
+ .flow li{text-align:center;padding-top:40px}
+ .flow li::before{top:0;left:50%;margin-left:-14px}
+ /* depoimentos */
+ .scene blockquote{margin-inline:auto;text-align:center}
+ .scene figcaption{justify-content:center;text-align:left}
+ .dots{justify-content:center}
+ /* filiais */
+ .ofc>div{align-items:center;text-align:center}
+ /* páginas internas */
+ .hero .stats,.stats{margin-inline:auto;text-align:center}
+ .step,.prod,.card,.docs .card,.tl,.office{text-align:center;align-items:center}
+ .step::before{margin-inline:auto}
+ .ico{margin-inline:auto}
+ .checks li{text-align:left}
+ .consultor{grid-template-columns:1fr;justify-items:center;text-align:center}
+ .consultor .btn{grid-column:auto}
+ .quotes .quote{text-align:center}
+ .quotes .who{justify-content:center;text-align:left}
+ .others a{margin:0}
+ .legaltxt h2,.legaltxt>p.muted{text-align:center}
+}
