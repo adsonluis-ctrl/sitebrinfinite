@@ -9,6 +9,17 @@
   if (reduce) H.classList.add("reduce");
   var me = D.querySelector('script[src*="motion.js"]');
   var root = me ? me.getAttribute("src").replace(/assets\/js\/motion\.js.*$/, "") : "";
+
+  // infinito do logo: clona o SVG que já está na página (menu) com ids novos
+  function brinf(cls) {
+    var src = D.querySelector("svg.brinf"); if (!src) return null;
+    var c = src.cloneNode(true), id = Math.random().toString(36).slice(2, 7);
+    c.setAttribute("class", cls + " brinf");
+    var cp = c.querySelector("clipPath"), lg = c.querySelector("linearGradient"), g = c.querySelector("g[clip-path]"), r = c.querySelector(".bi-sh");
+    if (cp) { cp.id = "bic" + id; g.setAttribute("clip-path", "url(#bic" + id + ")"); }
+    if (lg) { lg.id = "big" + id; r.setAttribute("fill", "url(#big" + id + ")"); }
+    return c.outerHTML;
+  }
   function $$(s, c) { return Array.prototype.slice.call((c || D).querySelectorAll(s)); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   var ss = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
@@ -20,7 +31,7 @@
   if (!reduce && D.body.hasAttribute("data-intro") && ss.get("bri-intro") !== "1") {
     ss.set("bri-intro", "1");
     loader = D.createElement("div"); loader.className = "loader";
-    loader.innerHTML = '<div class="in"><svg viewBox="0 0 600 260"><path pathLength="1" d="M300 130C370 26 562 18 562 130S370 234 300 130 38 18 38 130s192 104 262 0z"/></svg><img src="' + root + 'assets/img/logo-br-infinite-branco.png" alt=""></div>';
+    loader.innerHTML = '<div class="in">' + (brinf("ld-inf") || "") + '<img src="' + root + 'assets/img/logo-br-infinite-branco.png" alt=""></div>';
     D.body.appendChild(loader);
   }
   // troca de página: feita pelo próprio navegador (@view-transition em motion.css)
@@ -79,13 +90,11 @@
   (function () {
     var hero = D.querySelector(".hero2"), svg = hero && hero.querySelector(".infbig");
     if (!svg) return;
-    var box = hero.querySelector(".wrap > div"), paths = $$("path", svg);
-    var H_D = paths[0].getAttribute("d");
-    var V_D = H_D.replace(/(-?\d*\.?\d+)[ ,](-?\d*\.?\d+)/g, "$2 $1"); // troca x e y: infinito em pé
+    var box = hero.querySelector(".wrap > div"), guide = svg.querySelector(".guide") || svg.querySelector("path");
     var geo = {};
     function measure(vert) {
       var key = vert ? "v" : "h"; if (geo[key]) return geo[key];
-      var p = paths[0], L = p.getTotalLength(), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      var p = guide, L = p.getTotalLength(), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
       for (var i = 0; i <= 400; i++) {
         var pt = p.getPointAtLength(L * i / 400);
         if (vert ? pt.y > 300.5 : pt.x > 300.5) continue; // só a primeira volta
@@ -98,12 +107,6 @@
       // tablet e celular: sem o infinito no hero
       if (W.innerWidth < 1024) { box.style.marginLeft = ""; hero.style.paddingTop = hero.style.paddingBottom = ""; return; }
       var vert = false, m = "h";
-      if (m !== mode) {
-        mode = m;
-        svg.setAttribute("viewBox", vert ? "0 0 260 600" : "0 0 600 260");
-        paths.forEach(function (p) { p.setAttribute("d", vert ? V_D : H_D); });
-        geo = {};
-      }
       var g = measure(vert);
       box.style.marginLeft = ""; hero.style.paddingTop = hero.style.paddingBottom = "";
       var r = box.getBoundingClientRect();
@@ -121,7 +124,7 @@
       r = box.getBoundingClientRect();
       var hr = hero.getBoundingClientRect();
       svg.style.right = "auto"; svg.style.transform = "none";
-      svg.style.width = (vert ? 260 : 600) * s + "px";
+      svg.style.width = 600 * s + "px";
       svg.style.left = (r.left - hr.left + r.width / 2 - g.cx * s) + "px";
       svg.style.top = (r.top - hr.top + r.height / 2 - g.cy * s) + "px";
     }
@@ -207,11 +210,11 @@
   /* ---------- seguradoras girando no infinito (suave) + janela ao clicar ---------- */
   (function () {
     var orbit = D.querySelector(".orbit"); if (!orbit) return;
-    var path = orbit.querySelector(".orb-inf .base"), bs = $$(".ob", orbit), infos = $$(".oi");
+    var path = orbit.querySelector(".orb-inf .guide"), bs = $$(".ob", orbit), infos = $$(".oi");
     var L = path.getTotalLength(), t = 0, speed = 1, target = 1, last = 0, visible = true;
     function place() {
       if (W.innerWidth < 1024) return;
-      var w = orbit.clientWidth, h = orbit.clientHeight, s = w / 600, oy = (h - 260 * s) / 2;
+      var w = orbit.clientWidth, h = orbit.clientHeight, s = w / 600, oy = (h - 300 * s) / 2;
       bs.forEach(function (b, i) {
         var pt = path.getPointAtLength(((t + i / bs.length) % 1) * L);
         b.style.transform = "translate3d(" + (pt.x * s).toFixed(1) + "px," + (pt.y * s + oy).toFixed(1) + "px,0)";
@@ -241,7 +244,7 @@
       var docs = d.docsOk ? (d.pjDocs || []).length : "—";
       var nome = info.querySelector("b").textContent;
       var INF = "M300 130C370 26 562 18 562 130S370 234 300 130 38 18 38 130s192 104 262 0z";
-      body.innerHTML = '<div class="sm-side"><svg viewBox="0 0 600 260" aria-hidden="true"><path d="' + INF + '"/></svg><div class="sm-lg"><img src="' + img.getAttribute("src") + '" alt=""></div></div>' +
+      body.innerHTML = '<div class="sm-side">' + (brinf("sm-inf") || "") + '<div class="sm-lg"><img src="' + img.getAttribute("src") + '" alt=""></div></div>' +
         '<div class="sm-main"><h3 id="sm-t">' + nome + '</h3>' +
         '<div class="sm-facts"><div><b>' + (ramos.length || "—") + '</b><small>ramos</small></div><div><b>' + atende + '</b><small>quem pode ter código</small></div><div><b>' + docs + '</b><small>documentos (PJ)</small></div></div>' +
         (ramos.length ? '<ul class="sm-ramos">' + ramos.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>" : '<p class="muted">Ramos em confirmação com a seguradora.</p>') +

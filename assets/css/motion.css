@@ -1132,3 +1132,43 @@ a.ct-ch:hover{border-color:rgba(202,161,85,.5);transform:translateX(4px)}
 @media(max-width:1180px){.m2.sg{grid-template-columns:380px}.m2.sg .m2c{display:none}}
 .drop .menu .m2c img{width:100%;height:140px;object-fit:cover}
 .drop .menu .ml2 i.lg img{width:auto;height:auto}
+
+/* ===== Logos das seguradoras padronizados =====
+   Cada arquivo já tem a mesma tela (2:1) com margem de proteção de 14%.
+   Aqui o logo só ocupa o quadro inteiro do container, sem ajustes por marca. */
+html img[src*="img/seguradoras/"]{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;transform:none}
+html .marq img[src*="img/seguradoras/"]{width:auto!important;height:64px!important;opacity:.75}
+html .marq a{height:64px}
+html .dp-grid img[src*="img/seguradoras/"]{height:72%!important;width:90%!important}
+html .ob{padding:4px 8px}
+html .ms span,html .ml2 i.lg,html .mx-seg,html .b-ops .lg,html .mock .ln .lg,html .seg-row .lg{padding:0}
+html .pick button{padding:6px}
+html .segs2 a{padding:16px 10% 30px}
+html .ins-logo,html .sm-lg,html .dp-logo,html .sm-logo,html .seg-logo{padding:6px}
+
+/* ===== Infinito do logo BR Infinite (usado em todo o site) =====
+   - ao aparecer: o contorno se desenha e depois o preenchimento surge
+   - depois: um brilho atravessa a fita a cada 7 s (só transform) */
+html svg.brinf{--bif:rgba(202,161,85,.42);--bib:rgba(202,161,85,.22);--bis:rgba(226,196,127,.9);overflow:visible}
+html svg.brinf path.guide{fill:none!important;stroke:none!important}
+html svg.brinf path.bi-f,html svg.brinf path.bi-b{stroke:var(--bis);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;animation:biDraw 2.2s cubic-bezier(.65,0,.35,1) .2s forwards,biFill 1.2s ease 1.6s forwards}
+html svg.brinf path.bi-f{fill:var(--bif)}
+html svg.brinf path.bi-b{fill:var(--bib);animation-delay:.45s,1.8s}
+@keyframes biDraw{to{stroke-dashoffset:0}}
+@keyframes biFill{to{fill-opacity:1;stroke-opacity:.25}}
+html svg.brinf .bi-sh{animation:biShine 7s cubic-bezier(.45,0,.2,1) 2.6s infinite;opacity:.55}
+@keyframes biShine{0%{transform:translateX(0)}45%,100%{transform:translateX(860px)}}
+/* contextos claros: mais suave */
+html svg.infbig,html svg.orb-inf,html svg.ins-inf,html .finale.light svg.inf2,html svg.m2svg.brinf{--bif:rgba(136,90,21,.13);--bib:rgba(136,90,21,.07);--bis:rgba(136,90,21,.45)}
+html svg.infbig .bi-sh,html svg.orb-inf .bi-sh,html svg.ins-inf .bi-sh{opacity:.35}
+html svg.m2svg.brinf{--bif:rgba(202,161,85,.55);--bib:rgba(202,161,85,.28);--bis:rgba(226,196,127,.9)}
+html .sm-side svg.brinf{--bif:rgba(136,90,21,.12);--bib:rgba(136,90,21,.06);--bis:rgba(136,90,21,.35)}
+/* abertura */
+.loader .in svg.brinf{width:min(300px,60vw);--bif:rgba(202,161,85,.9);--bib:rgba(202,161,85,.5)}
+.loader .in svg.brinf path.bi-f,.loader .in svg.brinf path.bi-b{animation-duration:1.3s,.6s;animation-delay:.1s,1s}
+@media (prefers-reduced-motion:reduce){html svg.brinf path.bi-f,html svg.brinf path.bi-b{animation:none;stroke-dashoffset:0;fill-opacity:1}html svg.brinf .bi-sh{animation:none;opacity:0}}
+/* hero: infinito do logo bem sutil (é muito grande) */
+html svg.infbig{--bif:rgba(136,90,21,.055);--bib:rgba(136,90,21,.03);--bis:rgba(136,90,21,.35)}
+html svg.infbig .bi-sh{opacity:.22}
+html svg.orb-inf{--bif:rgba(136,90,21,.08);--bib:rgba(136,90,21,.045)}
+html .tx-inf.brinf{--bif:rgba(202,161,85,.2);--bib:rgba(202,161,85,.1)}
