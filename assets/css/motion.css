@@ -1204,3 +1204,7 @@ html svg.infbig .bi-f,html svg.infbig .bi-b{stroke-width:.5}
 html svg.infbig .bi-sh{opacity:.15}
 .hero2 .wrap>div:first-child::before{content:"";position:absolute;z-index:-1;inset:-90px -120px;background:radial-gradient(closest-side,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 55%,rgba(255,255,255,0) 100%);pointer-events:none;--rr:0}
 .hero2 .wrap{isolation:isolate}
+/* sem borda depois que o infinito aparece: só a forma preenchida */
+@keyframes biFill{to{fill-opacity:1;stroke-opacity:0}}
+html svg.brinf .bi-f,html svg.brinf .bi-b{stroke-linejoin:round;shape-rendering:geometricPrecision}
+@media (prefers-reduced-motion:reduce){html svg.brinf .bi-f,html svg.brinf .bi-b{stroke:none}}
