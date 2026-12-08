@@ -19,7 +19,7 @@
       '<div class="dp-top"><div class="dp-logo"><img src="' + root + "assets/img/seguradoras/" + s.logo + '" alt="' + esc(s.nome) + '"></div><div><h2>' + esc(s.nome) + '</h2><span class="dp-tag">Atende: ' + atende(s) + "</span></div></div>" +
       (s.docsOk ? "" : '<p class="dp-warn">Lista ainda em confirmação com a seguradora. O seu consultor confirma o que falta.</p>') +
       '<div class="dp-cols' + (s.pf && s.pfDocs.length ? " two" : "") + '">' + cols + "</div>" +
-      '<div class="row"><a class="btn" href="' + root + "cadastro/index.html#" + s.slug + '">Cadastrar na ' + esc(s.nome) + '</a><a class="btn out" href="' + root + "seguradoras/" + s.slug + '/index.html">Ver página da ' + esc(s.nome) + "</a></div>";
+      '<div class="row"><a class="btn" href="' + root + "cadastro/#" + s.slug + '">Cadastrar na ' + esc(s.nome) + '</a><a class="btn out" href="' + root + "seguradoras/" + s.slug + '/">Ver página da ' + esc(s.nome) + "</a></div>";
     panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
     if (push) try { history.replaceState(null, "", "#" + s.slug); } catch (e) {}
     if (push && window.innerWidth < 900) panel.scrollIntoView({ behavior: "smooth", block: "start" });

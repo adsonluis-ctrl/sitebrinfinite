@@ -256,7 +256,7 @@
         '<div class="sm-main"><h3 id="sm-t">' + nome + '</h3>' +
         '<p class="sm-l">O que dá para vender</p>' +
         (ramos.length ? '<ul class="sm-ramos">' + ramos.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>" : '<p class="muted">Ramos em confirmação com a seguradora.</p>') +
-        '<a class="sm-cta" href="seguradoras/' + slug + '/index.html">Cadastrar na ' + nome + '</a></div>';
+        '<a class="sm-cta" href="seguradoras/' + slug + '/">Cadastrar na ' + nome + '</a></div>';
       opener = btn; modal.hidden = false; requestAnimationFrame(function () { modal.classList.add("on"); });
       modal.querySelector(".sm-x").focus(); D.documentElement.style.overflow = "hidden";
     }
