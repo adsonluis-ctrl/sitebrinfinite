@@ -1325,3 +1325,7 @@ html .cons>div{flex:1;min-width:0}
 html .cons small{display:block;line-height:1.4}
 html .ob{padding:0}
 html .ob img[src*="img/seguradoras/"]{scale:1.12}
+
+/* logos centralizados nos cartões */
+html .pick button{padding:0;overflow:hidden}
+html .pick button img[src*="img/seguradoras/"]{position:absolute;inset:0;width:100%!important;height:100%!important}
