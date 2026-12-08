@@ -1329,3 +1329,19 @@ html .ob img[src*="img/seguradoras/"]{scale:1.12}
 /* logos centralizados nos cartões */
 html .pick button{padding:0;overflow:hidden}
 html .pick button img[src*="img/seguradoras/"]{position:absolute;inset:0;width:100%!important;height:100%!important}
+
+/* ===== cadastro: escolhas Sim/Não e opções em botões segmentados ===== */
+html .f .yn,html .radios{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin:0;border:1.5px solid var(--ln,#e6e6e6);border-radius:12px;background:#fff;width:max-content;max-width:100%}
+html .radios{margin:4px 0 18px}
+html .f .yn label,html .radios label{position:relative;display:flex;align-items:center;justify-content:center;gap:0;min-height:38px;height:auto;margin:0;padding:0 20px;border:0;border-radius:9px;background:transparent;font:600 .9rem/1 Montserrat,sans-serif;color:var(--mut,#6b6b6b);cursor:pointer;transition:background .2s,color .2s}
+html .f .yn label:hover,html .radios label:hover{color:var(--ink,#141213);background:#f4f3f1}
+html .f .yn label:has(input:checked),html .radios label:has(input:checked){background:var(--ink,#141213);color:#fff;border:0}
+html .f .yn input,html .radios input{position:absolute;opacity:0;width:1px!important;height:1px!important;min-height:0!important;margin:0;padding:0;border:0;pointer-events:none}
+html .f .yn label:has(input:focus-visible),html .radios label:has(input:focus-visible){outline:2px solid var(--bz,#caa155);outline-offset:2px}
+html .f .yn+small,html .f .yn~.err{display:block;margin-top:6px}
+/* campos: respiro e alinhamento */
+html .fields{gap:18px 20px;align-items:start}
+html .f small{display:block;margin-top:6px;font-size:.78rem;line-height:1.35}
+html .acc>.in{padding-top:6px}
+html .fields+.fields,html .fields+div>.fields:first-child{margin-top:18px}
+html .acc>summary::after{border-radius:0!important;width:9px;height:9px}
