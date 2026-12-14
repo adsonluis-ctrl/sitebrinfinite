@@ -1,6 +1,6 @@
 /* BR Infinite — cadastro de corretor em 4 passos (mesmo fluxo da Baeta, com melhorias).
-   ENVIO: por enquanto o cadastro fica salvo no navegador e o corretor fala com o consultor no WhatsApp.
-   Quando o destino for definido (ex.: Supabase do Infinite Broker), implemente enviarCadastro() lá embaixo. */
+   ENVIO: o cadastro vai direto para o Infinite Broker (função receber_cadastro_site no Supabase).
+   Os documentos seguem pelo WhatsApp do consultor (ainda não sobem para o sistema). */
 (function () {
   var SEG = window.SEGURADORAS || [];
   var form = document.getElementById("form");
@@ -189,15 +189,46 @@
     if (!$("#aceite").checked) { alertar("Para enviar, marque que leu e aceita os Termos de uso e a Política de privacidade."); return; }
     $("#e3").hidden = true;
     var dados = coleta(); dados.faltam = faltam;
-    enviarCadastro(dados, arquivos, cv.toDataURL("image/png")).then(function () { final(dados); });
+    // os arquivos ainda não sobem para o sistema: todos os documentos seguem pelo WhatsApp do consultor
+    dados.faltam = Object.keys(r.mapa);
+    var bt = $("#finalizar"), txt = bt.textContent;
+    bt.disabled = true; bt.textContent = "Enviando...";
+    enviarCadastro(dados).then(function () { final(dados); }).catch(function (err) {
+      try { console.error("cadastro:", err); } catch (e) {}
+      alertar(err && err.amigavel ? err.amigavel : "Não conseguimos enviar o cadastro agora. Verifique a internet e clique de novo em Finalizar. Se continuar, fale com o consultor no WhatsApp.");
+    }).then(function () { bt.disabled = false; bt.textContent = txt; });
   });
 
-  /* ---------- envio ----------
-     TODO: trocar pelo envio real (Supabase do Infinite Broker: tabela de cadastros + Storage para os arquivos),
-     com aviso no WhatsApp da equipe. Hoje só guarda no navegador. */
+  /* ---------- envio para o Infinite Broker ----------
+     Chama a função receber_cadastro_site do Supabase do Infinite Broker: ela cria a corretora
+     (ou acrescenta as seguradoras novas se o CNPJ/CPF já existir) e guarda o cadastro em cadastros_site.
+     A chave publishable é pública por natureza; a função valida os dados do lado do banco. */
+  var IB = {
+    url: "https://ypvzbndcnemyeehiibcb.supabase.co",
+    key: "sb_publishable_RUXFIUZ_1JOEVoSpcO51FQ_oZdYAJjb"
+  };
   function enviarCadastro(dados) {
     try { localStorage.setItem(KEY + "-enviado", JSON.stringify(dados)); } catch (e) {}
-    return Promise.resolve();
+    var p = {};
+    for (var k in dados) p[k] = dados[k];
+    p.seguradoras_slug = Array.from(escolhidas);
+    p.origem = "site";
+    return fetch(IB.url + "/rest/v1/rpc/receber_cadastro_site", {
+      method: "POST",
+      headers: { apikey: IB.key, Authorization: "Bearer " + IB.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p: p })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) {
+          var e = new Error("cadastro " + r.status + " " + (j && j.message));
+          if (j && /inválido|obrigatório|Escolha/.test(j.message || "")) e.amigavel = "Confira os dados: " + j.message + ".";
+          throw e;
+        }
+        try { localStorage.removeItem(KEY + "-enviado"); } catch (e2) {}
+        dados.matricula = j && j.matricula;
+        return j;
+      });
+    });
   }
 
   function coleta() {
