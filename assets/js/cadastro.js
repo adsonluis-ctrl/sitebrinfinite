@@ -15,7 +15,7 @@
   /* ---------- passo 1: seguradoras ---------- */
   var pick = $("#pick");
   pick.innerHTML = SEG.map(function (s) {
-    return '<button type="button" aria-pressed="false" data-slug="' + s.slug + '" aria-label="' + esc(s.nome) + '"><img src="' + root + "assets/img/seguradoras/" + s.logo + '" alt=""></button>';
+    return '<button type="button" aria-pressed="false" data-slug="' + s.slug + '" aria-label="' + esc(s.nome) + '"><img src="' + (window.BR_T || root) + "assets/img/seguradoras/" + s.logo + '" alt=""></button>';
   }).join("");
   function marca(slug, on) {
     var b = pick.querySelector('[data-slug="' + slug + '"]'); if (!b) return;
@@ -213,7 +213,7 @@
     var nome = d.tipo === "pf" ? d.nome : d.razao;
     $("#cons").innerHTML = SEG.filter(function (s) { return escolhidas.has(s.slug); }).map(function (s) {
       var c = s.consultor || {};
-      return '<div class="cons"><img class="sl" src="' + root + "assets/img/seguradoras/" + s.logo + '" alt="' + esc(s.nome) + '"><div><b>' + esc(c.nome || "Consultor " + s.nome) + "</b><small>Vai acompanhar o seu cadastro na " + esc(s.nome) + "</small></div></div>";
+      return '<div class="cons"><img class="sl" src="' + (window.BR_T || root) + "assets/img/seguradoras/" + s.logo + '" alt="' + esc(s.nome) + '"><div><b>' + esc(c.nome || "Consultor " + s.nome) + "</b><small>Vai acompanhar o seu cadastro na " + esc(s.nome) + "</small></div></div>";
     }).join("");
     var msg = "Olá! Acabei de fazer o cadastro no site da BR Infinite.\n" +
       (nome ? "Nome/Razão social: " + nome + "\n" : "") + (d.cnpj ? "CNPJ: " + d.cnpj + "\n" : d.cpf ? "CPF: " + d.cpf + "\n" : "") +

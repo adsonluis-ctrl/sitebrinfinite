@@ -6,7 +6,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function atende(s) { return s.pf === true ? "Pessoa física e jurídica" : s.pf === false ? "Só pessoa jurídica" : "Pessoa física a confirmar"; }
   grid.innerHTML = S.map(function (s) {
-    return '<button type="button" role="tab" data-slug="' + s.slug + '" aria-label="' + esc(s.nome) + '"><img src="' + root + "assets/img/seguradoras/" + s.logo + '" alt=""><span>' + esc(s.nome) + "</span></button>";
+    return '<button type="button" role="tab" data-slug="' + s.slug + '" aria-label="' + esc(s.nome) + '"><img src="' + (window.BR_T || root) + "assets/img/seguradoras/" + s.logo + '" alt=""><span>' + esc(s.nome) + "</span></button>";
   }).join("");
   function list(title, docs) {
     return '<div class="dp-col"><h3>' + title + ' <small>' + docs.length + ' itens</small></h3><ul>' + docs.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul></div>";
@@ -16,7 +16,7 @@
     Array.prototype.forEach.call(grid.children, function (b) { var on = b.getAttribute("data-slug") === s.slug; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
     var cols = (s.pf && s.pfDocs.length ? list("Pessoa física", s.pfDocs) : "") + list("Pessoa jurídica", s.pjDocs);
     panel.innerHTML =
-      '<div class="dp-top"><div class="dp-logo"><img src="' + root + "assets/img/seguradoras/" + s.logo + '" alt="' + esc(s.nome) + '"></div><div><h2>' + esc(s.nome) + '</h2><span class="dp-tag">Atende: ' + atende(s) + "</span></div></div>" +
+      '<div class="dp-top"><div class="dp-logo"><img src="' + (window.BR_T || root) + "assets/img/seguradoras/" + s.logo + '" alt="' + esc(s.nome) + '"></div><div><h2>' + esc(s.nome) + '</h2><span class="dp-tag">Atende: ' + atende(s) + "</span></div></div>" +
       (s.docsOk ? "" : '<p class="dp-warn">Lista ainda em confirmação com a seguradora. O seu consultor confirma o que falta.</p>') +
       '<div class="dp-cols' + (s.pf && s.pfDocs.length ? " two" : "") + '">' + cols + "</div>" +
       '<div class="row"><a class="btn" href="' + root + "cadastro/#" + s.slug + '">Cadastrar na ' + esc(s.nome) + '</a><a class="btn out" href="' + root + "seguradoras/" + s.slug + '/">Ver página da ' + esc(s.nome) + "</a></div>";
