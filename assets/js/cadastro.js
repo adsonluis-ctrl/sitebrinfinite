@@ -186,6 +186,7 @@
     var r = docsNecessarios(), faltam = Object.keys(r.mapa).filter(function (d) { return !arquivos["doc-" + slugDoc(d)]; });
     if (faltam.length && !$("#depois").checked) { alertar("Faltam " + faltam.length + " documento(s): " + faltam.join(", ") + ". Anexe ou marque que vai enviar depois."); return; }
     if (!riscou) { alertar("Falta a sua assinatura no quadro."); return; }
+    if (!$("#aceite").checked) { alertar("Para enviar, marque que leu e aceita os Termos de uso e a Política de privacidade."); return; }
     $("#e3").hidden = true;
     var dados = coleta(); dados.faltam = faltam;
     enviarCadastro(dados, arquivos, cv.toDataURL("image/png")).then(function () { final(dados); });

@@ -1349,3 +1349,10 @@ html .acc>summary::after{border-radius:0!important;width:9px;height:9px}
 /* selects: seta própria, alinhada com o respiro do campo */
 html select{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:46px!important;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23885a15' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important;background-size:16px 16px!important;cursor:pointer}
 html select::-ms-expand{display:none}
+
+/* cadastro: aceite dos termos */
+html .aceite{display:flex;align-items:flex-start;gap:12px;margin:22px 0 4px;padding:16px 18px;border:1.5px solid var(--ln,#e6e6e6);border-radius:12px;background:#faf9f8;font:500 .92rem/1.5 "Didact Gothic",system-ui,sans-serif;color:var(--ink,#141213);cursor:pointer}
+html .aceite input{flex:0 0 20px;width:20px!important;height:20px!important;min-height:0!important;margin:2px 0 0;padding:0;accent-color:var(--ink,#141213);cursor:pointer}
+html .aceite a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+html .aceite:has(input:checked){border-color:var(--ink,#141213);background:#fff}
+html .legal-links{display:inline-flex;gap:24px;flex-wrap:wrap}
